@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าเวร-ออกเวร | มูลนิธิกุศลการรักษาร่วมใจ ราชบุรี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="logo-ring">
+          <img
+            src="./assets/logo.png"
+            alt="โลโก้มูลนิธิกุศลการรักษาร่วมใจ ราชบุรี"
+            class="brand-logo"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='grid';"
+          />
+          <div id="logoFallback" class="logo-fallback" style="display:none;">ก.ร.</div>
+        </div>
+        <div class="brand-info">
+          <h1>เข้าเวร-ออกเวร</h1>
+          <p>มูลนิธิกุศลการรักษาร่วมใจ ราชบุรี</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btnWebhookModal" class="btn-ghost btn-ghost-wide">
+          ทดสอบ Webhook (สำหรับ ผู้พัฒนา)
+        </button>
+        <button type="button" id="btnLogout" class="btn-ghost btn-ghost-sm">
+          ออกจากระบบ
+        </button>
+      </div>
+    </header>
+
+    <!-- Login Screen (shown after clicking ออกจากระบบ) -->
+    <section id="loginCard" class="panel-card hidden">
+      <div class="clock-block">
+        <div class="clock-time" data-clock>--:--:--</div>
+        <div class="clock-date" data-date>กำลังโหลดวันที่...</div>
+      </div>
+
+      <form id="loginForm" class="shift-form">
+        <label class="field-label" for="loginNameInput">ชื่อผู้เข้าเวร / นามเรียกขาน</label>
+        <input
+          type="text"
+          id="loginNameInput"
+          class="dark-input"
+          placeholder="กรอกชื่อผู้เข้าเวร..."
+          required
+        />
+        <button type="submit" class="btn-gold">เข้าสู่ระบบ</button>
+      </form>
+    </section>
+
+    <!-- Main Shift Panel -->
+    <main id="mainPanel">
+      <section class="panel-card">
+        <div class="clock-block">
+          <div class="clock-time" data-clock>--:--:--</div>
+          <div class="clock-date" data-date>กำลังโหลดวันที่...</div>
+        </div>
+
+        <div class="shift-form">
+          <label class="field-label" for="operatorName">ชื่อผู้เข้าเวร</label>
+          <input
+            type="text"
+            id="operatorName"
+            class="dark-input input-center"
+            placeholder="กรอกชื่อผู้เข้าเวร"
+          />
+
+          <div class="status-pill-wrap">
+            <span id="statusPill" class="status-pill status-off">ยังไม่ได้เข้าเวร</span>
+          </div>
+
+          <input
+            type="text"
+            id="shiftNote"
+            class="dark-input"
+            placeholder="หมายเหตุ (ไม่บังคับ)"
+          />
+
+          <button type="button" id="btnToggleShift" class="btn-gold">
+            กดเข้าเวร
+          </button>
+
+          <p id="feedbackMsg" class="feedback-msg" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Team Status Card -->
+      <section class="panel-card team-card">
+        <div class="team-header">
+          <span class="team-icon" aria-hidden="true">👥</span>
+          <h2>สถานะทีมกู้ภัย</h2>
+          <span id="onDutyCount" class="team-count">0 เข้าเวร</span>
+        </div>
+
+        <ul id="teamList" class="team-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Webhook Settings & Test Modal -->
+  <div id="webhookModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">ตั้งค่าและทดสอบ Discord Webhook</h3>
+        <button type="button" id="btnCloseModal" class="modal-close" aria-label="ปิด">✕</button>
+      </div>
+      <p class="modal-desc">
+        ใส่ลิงก์ Discord Webhook เพื่อแจ้งเตือนอัตโนมัติเมื่อมีเจ้าหน้าที่กดเข้าเวร / ออกเวร
+      </p>
+      <label class="field-label" for="webhookUrlInput">Discord Webhook URL</label>
+      <input
+        type="url"
+        id="webhookUrlInput"
+        class="dark-input"
+        placeholder="https://discord.com/api/webhooks/..."
+      />
+      <div class="modal-actions">
+        <button type="button" id="btnSaveWebhook" class="btn-ghost">บันทึก</button>
+        <button type="button" id="btnTestWebhook" class="btn-gold">ส่งข้อความทดสอบ</button>
+      </div>
+      <p id="webhookStatus" class="feedback-msg"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
